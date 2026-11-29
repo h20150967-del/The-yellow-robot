@@ -3,76 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Yellow Robot - تحميل اللعبة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>تحميل اللعبة</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Cairo', sans-serif;
+            font-family: Arial, sans-serif;
             background-color: #f0f4f8;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            color: #2d3748;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
         }
         .card {
             background: #ffffff;
-            padding: 40px 30px;
-            border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 85%;
+            max-width: 350px;
+        }
+        h1 { font-size: 24px; color: #1a202c; margin-bottom: 10px; }
+        p { color: #718096; margin-bottom: 20px; font-size: 15px; }
+        
+        .pass-input {
+            width: 85%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 16px;
             text-align: center;
-            max-width: 400px;
-            width: 90%;
-            border: 1px solid #e2e8f0;
         }
-        .logo-img {
-            width: 120px;
-            height: 120px;
-            border-radius: 20px;
-            margin: 0 auto 20px auto;
+        .btn {
             display: block;
-            object-fit: cover;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
-        h1 { font-size: 26px; font-weight: 900; color: #1a202c; margin-bottom: 8px; }
-        .subtitle { font-size: 15px; color: #718096; margin-bottom: 30px; line-height: 1.6; }
-        .btn-download {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
+            width: 85%;
+            margin: 0 auto;
             background-color: #3182ce;
             color: white;
-            text-decoration: none;
-            padding: 16px 20px;
+            border: none;
+            padding: 15px;
             font-size: 18px;
-            font-weight: 700;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3);
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
         }
-        .btn-download:hover {
-            background-color: #2b6cb0;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(49, 130, 206, 0.4);
-        }
+        .btn:hover { background-color: #2b6cb0; }
+        
+        .msg { font-size: 14px; margin-top: 15px; display: none; font-weight: bold; color: #e53e3e; }
     </style>
 </head>
 <body>
     <div class="card">
-        <!-- هنا حطينا اسم الصورة الصح -->
-        <img src="6.png" alt="Logo" class="logo-img">
-        
         <h1>The Yellow Robot</h1>
-        <p class="subtitle">استعد للمغامرة! حمل اللعبة الآن وابدأ اللعب.</p>
+        <p>اكتب كود الباك عشان تقدر تحمل اللعبة</p>
         
-        <a href="https://github.com/h20150967-del/The-yellow-robot/releases/download/V1.0/THEYELLOWMAN.apk" class="btn-download">
-            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-            </svg>
-            تحميل اللعبة (APK)
-        </a>
+        <input type="text" id="codeInput" class="pass-input" placeholder="اكتب الكود هنا...">
+        
+        <button onclick="checkCode()" class="btn">تحميل اللعبة (APK)</button>
+        
+        <p id="errorMsg" class="msg">الكود غلط! جرب تاني.</p>
     </div>
+
+    <script>
+        function checkCode() {
+            // 👇 هنا تحط الكود بتاعك (تقدر تغيره في أي وقت)
+            var correctCode = "20173"; 
+            
+            var userInput = document.getElementById("codeInput").value;
+
+            // لو الكود اللي كتبه المستخدم هو نفسه الكود بتاعنا
+            if (userInput === correctCode) {
+                // هننزله اللعبة
+                window.location.href = "https://github.com/h20150967-del/The-yellow-robot/releases/download/V1.0/THEYELLOWMAN.apk";
+            } else {
+                // لو الكود غلط، هنظهرله رسالة
+                document.getElementById("errorMsg").style.display = "block";
+            }
+        }
+    </script>
 </body>
 </html>
